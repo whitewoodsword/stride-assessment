@@ -4,6 +4,7 @@ import {
   mkdir,
   mkdtemp,
   readFile,
+  rm,
   rmdir,
   symlink,
   unlink,
@@ -12,7 +13,7 @@ import {
 import { existsSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import EmbeddedPostgres from "embedded-postgres";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
@@ -97,6 +98,40 @@ export async function developmentPostgres() {
   return startPostgres(databaseDir, password, true);
 }
 
+// On elevated Windows runners, pg_ctl launches the server with a restricted
+// token. Running postgres.exe directly can exit before it emits a ready line.
+async function startWindowsTestCluster(dir: string, port: number) {
+  const packageName = "@embedded-postgres/windows-x64";
+  const { initdb } = await import(packageName);
+  const control = join(dirname(initdb), "pg_ctl.exe");
+  const log = join(dir, "test-server.log");
+  const run = (...args: string[]) =>
+    execFileSync(control, ["-D", dir, "-w", "-t", "30", ...args], {
+      windowsHide: true,
+      // The postmaster inherits open pipes on Windows, blocking execFileSync.
+      stdio: "ignore",
+    });
+  try {
+    run("start", "-l", log, "-o", "-p " + port + " -h " + host);
+  } catch (error) {
+    const last = await readFile(log, "utf8").catch(() => "");
+    throw new Error(
+      "pg_ctl could not start the test cluster. " + last.slice(-1000),
+      { cause: error },
+    );
+  }
+  return async () => {
+    run("stop", "-m", "fast");
+    const target = resolve(dir);
+    if (
+      dirname(target) === resolve(tmpdir()) &&
+      /^stride-pg-[a-zA-Z0-9]{6}$/.test(basename(target))
+    ) {
+      await rm(target, { recursive: true, maxRetries: 3 });
+    }
+  };
+}
+
 async function startPostgres(
   databaseDir: string,
   password: string,
@@ -122,7 +157,13 @@ async function startPostgres(
       await pg.initialise();
     }
   }
-  await pg.start();
+  let stopCluster: () => Promise<void>;
+  if (process.platform === "win32" && !persistent) {
+    stopCluster = await startWindowsTestCluster(databaseDir, port);
+  } else {
+    await pg.start();
+    stopCluster = () => pg.stop();
+  }
   const url =
     "postgresql://stride:" + password + "@" + host + ":" + port + "/postgres";
   const prisma = (...args: string[]) =>
@@ -148,12 +189,12 @@ async function startPostgres(
         try {
           await db.$disconnect();
         } finally {
-          await pg.stop();
+          await stopCluster();
         }
       },
     };
   } catch (error) {
-    await pg.stop();
+    await stopCluster();
     throw error;
   }
 }
