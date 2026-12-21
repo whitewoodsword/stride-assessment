@@ -6,6 +6,10 @@
 
 [业务规则与计算依据](./docs/architecture.md) · [数据库关系图](./docs/schema.svg) · [OpenAPI 3.1](./docs/openapi.json) · [AI 使用复盘](./docs/ai-review.md) · [部署说明](./docs/deployment.md)
 
+## 在线部署
+
+支持 Railway 的 Node.js 服务和私网 PostgreSQL。应用读取平台分配的 HTTPS 域名，自定义域名可用 `APP_ORIGIN` 指定。详见[部署与验收](./docs/deployment.md)。
+
 ## 本地启动
 
 在项目根目录打开 PowerShell。已在 Windows、Node.js 24 上验证。首次安装需要联网下载依赖。

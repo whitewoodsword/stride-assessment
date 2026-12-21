@@ -1,0 +1,15 @@
+.local/
+delivery/
+prototype/
+.env*
+*.log
+*.cookies
+*.session
+*挑战*.md
+BetterMe-*.md
+Stride-*.html
+PLAN.md
+node_modules/
+dist/
+coverage/
+test-results/

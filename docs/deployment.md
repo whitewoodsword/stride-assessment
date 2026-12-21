@@ -1,10 +1,17 @@
 # 部署与验收
 
-运行环境为 Node.js 24 和 PostgreSQL 17。Vite 构建静态资源，Express 在同一域名下提供网页和 API。不要只发布 dist 目录，否则问卷无法保存。
+运行环境为 Node.js 24 和 PostgreSQL（本地 17，Railway 18）。Vite 构建静态资源，Express 在同一域名下提供网页和 API。不要只发布 dist 目录，否则问卷无法保存。
+
+## Railway
+
+1. 在[免费或试用工作区](https://docs.railway.com/pricing/free-plan)创建项目，添加官方 PostgreSQL 和一个 Web 服务。保留数据库持久卷，数据库只走私网。免费额度耗尽时演示可能暂停。
+2. 参考[部署配置](../.railway/railway.ts)设置 Web 服务。将 `DATABASE_URL` 引用到 `${{Postgres.DATABASE_URL}}`，设置 `NODE_ENV=production`、`PORT=3000` 和 `RAILPACK_NODE_NPM_INSTALL=npm ci --include=dev --legacy-peer-deps`。
+3. 为 Web 服务生成指向端口 3000 的公网域名。首次启动前需有 `RAILWAY_PUBLIC_DOMAIN` 或手动指定 HTTPS 的 `APP_ORIGIN`。若在首次发布后才分配域名，请重新部署。
+4. 使用 Railpack，构建命令为 `npm run build`，发布前执行 `npm run migrate`，启动命令为 `npm start`。健康检查路径为 `/healthz`，超时 120 秒。连接 GitHub 仓库 main 分支发布。首次部署后用虚构数据验收。
 
 ## Render
 
-[使用此仓库创建 Blueprint](https://dashboard.render.com/blueprint/new?repo=https://github.com/whitewoodsword/stride-assessment) 时选择 main 分支。先查看资源预览，确认是一个免费 Web 服务和一个免费数据库。若账户配额不足或需要付费，请停止创建。
+[使用此仓库创建 Blueprint](https://dashboard.render.com/blueprint/new?repo=https://github.com/whitewoodsword/stride-assessment) 时选择 main 分支。先查看资源预览，确认是一个免费 Web 服务和一个免费数据库。若要求绑卡、账户配额不足或需要付费，请停止创建。
 
 [render.yaml](../render.yaml) 按 [Render Blueprint 规范](https://render.com/docs/blueprint-spec)配置同地区服务，数据库不接受外部 IP 连接。内部数据库连接串由平台注入。服务启动时运行 Prisma 迁移，再启动 Express。外部源默认取 [RENDER_EXTERNAL_URL](https://render.com/docs/environment-variables)，自定义域名需设置 APP_ORIGIN 为实际 HTTPS 源。在 Render 控制台手动发布通过 CI 的后续版本。
 

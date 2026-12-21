@@ -3,13 +3,11 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 import { createSite } from "./site";
 import { pruneExpired } from "./session";
+import { resolveOrigin } from "./origin";
 
 const production = process.env.NODE_ENV === "production";
 const port = Number(process.env.PORT ?? 3000);
-const publicOrigin = process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL;
-const origin = new URL(publicOrigin || "http://127.0.0.1:" + port);
-if (production && (!publicOrigin || origin.protocol !== "https:"))
-  throw new Error("Set APP_ORIGIN to the public HTTPS origin.");
+const origin = resolveOrigin(process.env, port);
 async function connect() {
   if (process.argv.includes("--local")) {
     if (production)
@@ -27,9 +25,9 @@ async function connect() {
 const runtime = await connect();
 const { db } = runtime;
 await db.$connect();
-const app = createSite(db, origin.origin);
+const app = createSite(db, origin);
 const server = app.listen(port, production ? "0.0.0.0" : "127.0.0.1", () =>
-  console.log("Stride API ready at " + origin.origin),
+  console.log("Stride API ready at " + origin),
 );
 const cleanup = setInterval(() => {
   pruneExpired(db, new Date()).catch(() =>
