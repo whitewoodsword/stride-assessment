@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Goal {
+  loss
+  keep
+  gain
+}
+
+enum Sex {
+  Female
+  Male
+}
+
+enum Status {
+  FREE
+  PAID
+}
+
+model User {
+  id           String        @id @default(uuid()) @db.Uuid
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  sessions     Session[]
+  assessment   Assessment?
+  subscription Subscription?
+}
+
+model Session {
+  tokenHash String   @id @db.VarChar(64)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// One active assessment per anonymous user. Step is the last completed step.
+model Assessment {
+  userId    String            @id @db.Uuid
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  version   Int               @default(0)
+  step      Int               @default(0) @db.SmallInt
+  goal      Goal?
+  sex       Sex?
+  age       Int?              @db.SmallInt
+  heightCm  Decimal?          @db.Decimal(5, 2)
+  weightKg  Decimal?          @db.Decimal(4, 1)
+  targetKg  Decimal?          @db.Decimal(4, 1)
+  activity  Int?              @db.SmallInt
+  updatedAt DateTime          @updatedAt @db.Timestamptz(3)
+  result    AssessmentResult?
+
+  @@unique([userId, version, step])
+}
+
+/// SQL restricts sourceStep to 5. Delete the old result before changing its source.
+model AssessmentResult {
+  userId           String     @id @db.Uuid
+  sourceVersion    Int
+  sourceStep       Int        @default(5) @db.SmallInt
+  assessment       Assessment @relation(fields: [userId, sourceVersion, sourceStep], references: [userId, version, step], onDelete: Cascade, onUpdate: Restrict)
+  bmi              Decimal    @db.Decimal(5, 2)
+  dailyKcal        Int
+  targetDate       DateTime   @db.Date
+  algorithmVersion String     @db.VarChar(40)
+  computedAt       DateTime   @default(now()) @db.Timestamptz(3)
+
+  @@unique([userId, sourceVersion, sourceStep])
+}
+
+model Subscription {
+  userId  String   @id @db.Uuid
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status  Status   @default(FREE) @map("subscription_status")
+  payment Payment?
+}
+
+/// Single simulated unlock per subscription. Replays return the existing receipt.
+model Payment {
+  userId       String       @id @db.Uuid
+  subscription Subscription @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  receiptId    String       @unique @default(uuid()) @db.Uuid
+  paidAt       DateTime     @default(now()) @db.Timestamptz(3)
+}

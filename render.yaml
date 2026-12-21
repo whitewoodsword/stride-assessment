@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: stride-assessment
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev --legacy-peer-deps && npm run build
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: stride-assessment-db
+          property: connectionString
+
+databases:
+  - name: stride-assessment-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "17"
+    ipAllowList: []

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1348" height="985" viewBox="0 0 1348 985" font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#193b31" role="img" aria-label="Stride 匿名测评数据库关系图">
+ <defs><marker id="head" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L10 6L0 12Z" fill="#547562"/></marker></defs>
+ <rect width="1348" height="985" fill="#f7f9f4"/>
+ <text x="48" y="55" font-weight="bold" font-size="16" letter-spacing="3">STRIDE   /   POSTGRESQL</text>
+ <text x="46" y="110" font-size="35" font-weight="bold">匿名测评与订阅关系</text>
+ <text x="1300" y="106" text-anchor="end" font-size="16">箭头由父表指向子表　 ·　 标注为每条父记录对应的子记录数</text>
+ <g transform="translate(48 155)">
+ <rect width="352" height="200" rx="15" fill="white" stroke="#ccdbd2"/>
+ <path d="M0 55V15Q0 0 15 0H337Q352 0 352 15V55Z" fill="#245a47"/>
+ <text x="18" y="35" font-size="21" font-weight="bold" fill="white">Session</text>
+ <text x="335" y="34" text-anchor="end" font-size="15" fill="#fcf7e9">会话</text>
+ <g transform="translate(18 85)"><text font-size="16" font-family="Consolas,monospace">tokenHash</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">PK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">varchar(64)</text></g>
+ <g transform="translate(18 117)"><text font-size="16" font-family="Consolas,monospace">userId</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">FK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">uuid</text></g>
+ <g transform="translate(18 149)"><text font-size="16" font-family="Consolas,monospace">createdAt</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">timestamp tz</text></g>
+ <g transform="translate(18 181)"><text font-size="16" font-family="Consolas,monospace">expiresAt</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">timestamp tz</text></g>
+</g>
+<g transform="translate(498 155)">
+ <rect width="352" height="136" rx="15" fill="white" stroke="#ccdbd2"/>
+ <path d="M0 55V15Q0 0 15 0H337Q352 0 352 15V55Z" fill="#17372c"/>
+ <text x="18" y="35" font-size="21" font-weight="bold" fill="white">User</text>
+ <text x="335" y="34" text-anchor="end" font-size="15" fill="#fcf7e9">匿名用户</text>
+ <g transform="translate(18 85)"><text font-size="16" font-family="Consolas,monospace">id</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">PK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">uuid</text></g>
+ <g transform="translate(18 117)"><text font-size="16" font-family="Consolas,monospace">createdAt</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">timestamp tz</text></g>
+</g>
+<g transform="translate(948 155)">
+ <rect width="352" height="136" rx="15" fill="white" stroke="#ccdbd2"/>
+ <path d="M0 55V15Q0 0 15 0H337Q352 0 352 15V55Z" fill="#79412b"/>
+ <text x="18" y="35" font-size="21" font-weight="bold" fill="white">Subscription</text>
+ <text x="335" y="34" text-anchor="end" font-size="15" fill="#fcf7e9">订阅</text>
+ <g transform="translate(18 85)"><text font-size="16" font-family="Consolas,monospace">userId</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">PK FK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">uuid</text></g>
+ <g transform="translate(18 117)"><text font-size="16" font-family="Consolas,monospace">subscription_status</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">FREE / PAID</text></g>
+</g>
+<g transform="translate(48 480)">
+ <rect width="352" height="424" rx="15" fill="white" stroke="#ccdbd2"/>
+ <path d="M0 55V15Q0 0 15 0H337Q352 0 352 15V55Z" fill="#245a47"/>
+ <text x="18" y="35" font-size="21" font-weight="bold" fill="white">Assessment</text>
+ <text x="335" y="34" text-anchor="end" font-size="15" fill="#fcf7e9">当前测评</text>
+ <g transform="translate(18 85)"><text font-size="16" font-family="Consolas,monospace">userId</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">PK FK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">uuid</text></g>
+ <g transform="translate(18 117)"><text font-size="16" font-family="Consolas,monospace">version</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">integer</text></g>
+ <g transform="translate(18 149)"><text font-size="16" font-family="Consolas,monospace">step</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">0 – 5</text></g>
+ <g transform="translate(18 181)"><text font-size="16" font-family="Consolas,monospace">goal</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">Goal ?</text></g>
+ <g transform="translate(18 213)"><text font-size="16" font-family="Consolas,monospace">sex</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">Sex ?</text></g>
+ <g transform="translate(18 245)"><text font-size="16" font-family="Consolas,monospace">age</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">smallint ?</text></g>
+ <g transform="translate(18 277)"><text font-size="16" font-family="Consolas,monospace">heightCm</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">numeric(5,2) ?</text></g>
+ <g transform="translate(18 309)"><text font-size="16" font-family="Consolas,monospace">weightKg</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">numeric(4,1) ?</text></g>
+ <g transform="translate(18 341)"><text font-size="16" font-family="Consolas,monospace">targetKg</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">numeric(4,1) ?</text></g>
+ <g transform="translate(18 373)"><text font-size="16" font-family="Consolas,monospace">activity</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">0 – 3 ?</text></g>
+ <g transform="translate(18 405)"><text font-size="16" font-family="Consolas,monospace">updatedAt</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">timestamp tz</text></g>
+</g>
+<g transform="translate(498 480)">
+ <rect width="352" height="328" rx="15" fill="white" stroke="#ccdbd2"/>
+ <path d="M0 55V15Q0 0 15 0H337Q352 0 352 15V55Z" fill="#245a47"/>
+ <text x="18" y="35" font-size="21" font-weight="bold" fill="white">AssessmentResult</text>
+ <text x="335" y="34" text-anchor="end" font-size="15" fill="#fcf7e9">测评结果</text>
+ <g transform="translate(18 85)"><text font-size="16" font-family="Consolas,monospace">userId</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">PK FK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">uuid</text></g>
+ <g transform="translate(18 117)"><text font-size="16" font-family="Consolas,monospace">sourceVersion</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">FK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">integer</text></g>
+ <g transform="translate(18 149)"><text font-size="16" font-family="Consolas,monospace">sourceStep</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">FK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">5</text></g>
+ <g transform="translate(18 181)"><text font-size="16" font-family="Consolas,monospace">bmi</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">numeric(5,2)</text></g>
+ <g transform="translate(18 213)"><text font-size="16" font-family="Consolas,monospace">dailyKcal</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">integer</text></g>
+ <g transform="translate(18 245)"><text font-size="16" font-family="Consolas,monospace">targetDate</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">date</text></g>
+ <g transform="translate(18 277)"><text font-size="16" font-family="Consolas,monospace">algorithmVersion</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">varchar(40)</text></g>
+ <g transform="translate(18 309)"><text font-size="16" font-family="Consolas,monospace">computedAt</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">timestamp tz</text></g>
+</g>
+<g transform="translate(948 480)">
+ <rect width="352" height="168" rx="15" fill="white" stroke="#ccdbd2"/>
+ <path d="M0 55V15Q0 0 15 0H337Q352 0 352 15V55Z" fill="#79412b"/>
+ <text x="18" y="35" font-size="21" font-weight="bold" fill="white">Payment</text>
+ <text x="335" y="34" text-anchor="end" font-size="15" fill="#fcf7e9">模拟支付</text>
+ <g transform="translate(18 85)"><text font-size="16" font-family="Consolas,monospace">userId</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">PK FK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">uuid</text></g>
+ <g transform="translate(18 117)"><text font-size="16" font-family="Consolas,monospace">receiptId</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c">UK</text><text x="317" text-anchor="end" fill="#52665d" font-size="15">uuid</text></g>
+ <g transform="translate(18 149)"><text font-size="16" font-family="Consolas,monospace">paidAt</text><text x="177" font-weight="bold" font-size="12" fill="#1c694c"></text><text x="317" text-anchor="end" fill="#52665d" font-size="15">timestamp tz</text></g>
+</g>
+ <g stroke="#547562" stroke-width="2.3" fill="none" marker-end="url(#head)">
+  <path d="M498 226H400"/><path d="M850 226H948"/>
+  <path d="M674 291V398Q674 410 662 410H236Q224 410 224 422V480"/>
+  <path d="M1124 291V480"/><path d="M400 572H498"/>
+ </g>
+ <g font-size="17" fill="#22543b" font-weight="600">
+ <text x="432" y="214">0..N</text><text x="884" y="214">0..1</text>
+ <text x="236" y="457">0..1</text><text x="1137" y="457">0..1</text><text x="432" y="560">0..1</text>
+ </g>
+ <g transform="translate(949 725)">
+ <text font-size="19" font-weight="bold">一致性规则</text>
+ <g font-size="16" fill="#385d4a">
+ <text y="38">每位用户保留一份当前测评。</text>
+ <text y="70">结果关联同一用户、同一版本和第 5 步。</text>
+ <text y="102">每份订阅最多一张模拟支付凭据。</text>
+ </g></g>
+ <path d="M48 937H1300" stroke="#c6d5ca"/>
+ <text x="48" y="965" font-size="15" fill="#476052">PK　主键　　 FK　外键　　 UK　唯一键　　 ?　允许空值　　 时间戳均带时区，目标日期仅存日历日期。</text>
+</svg>

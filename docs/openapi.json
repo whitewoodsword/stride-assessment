@@ -1,0 +1,1829 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Stride · 匿名健康测评",
+    "version": "0.1.0",
+    "description": "本地演示 API。会话由同源 Cookie 标识，写操作只接受不超过 8 KiB 的 JSON。所有操作均不接受查询参数。支付为模拟开通。"
+  },
+  "security": [
+    {
+      "sessionId": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "sessionId": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sessionId"
+      }
+    },
+    "schemas": {
+      "Empty": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "Pay": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_JSON",
+              "SESSION_REQUIRED",
+              "ORIGIN_REJECTED",
+              "VERSION_CONFLICT",
+              "STEP_OUT_OF_ORDER",
+              "REPORT_NOT_READY",
+              "PAYLOAD_TOO_LARGE",
+              "JSON_REQUIRED",
+              "INVALID_INPUT",
+              "INTERNAL_ERROR"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "Progress": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 0
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "step",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 1
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "goal"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 2
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 2147483647
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              },
+              "sex": {
+                "type": "string",
+                "enum": [
+                  "Female",
+                  "Male"
+                ]
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 75
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "goal",
+              "sex",
+              "age"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 3
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 2147483647
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              },
+              "sex": {
+                "type": "string",
+                "enum": [
+                  "Female",
+                  "Male"
+                ]
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 75
+              },
+              "heightCm": {
+                "type": "number",
+                "minimum": 120,
+                "maximum": 225,
+                "multipleOf": 0.01
+              },
+              "weightKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "goal",
+              "sex",
+              "age",
+              "heightCm",
+              "weightKg"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 4
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 2147483647
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              },
+              "sex": {
+                "type": "string",
+                "enum": [
+                  "Female",
+                  "Male"
+                ]
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 75
+              },
+              "heightCm": {
+                "type": "number",
+                "minimum": 120,
+                "maximum": 225,
+                "multipleOf": 0.01
+              },
+              "weightKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              },
+              "targetKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "goal",
+              "sex",
+              "age",
+              "heightCm",
+              "weightKg",
+              "targetKg"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 5
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 2147483647
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              },
+              "sex": {
+                "type": "string",
+                "enum": [
+                  "Female",
+                  "Male"
+                ]
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 75
+              },
+              "heightCm": {
+                "type": "number",
+                "minimum": 120,
+                "maximum": 225,
+                "multipleOf": 0.01
+              },
+              "weightKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              },
+              "targetKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              },
+              "activity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3,
+                "description": "每周运动次数分组。0=无，1=1–2 次，2=3–4 次，3=至少 5 次"
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "goal",
+              "sex",
+              "age",
+              "heightCm",
+              "weightKg",
+              "targetKg",
+              "activity"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "subscriptionStatus": {
+            "type": "string",
+            "const": "PAID"
+          },
+          "receiptId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "paidAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "subscriptionStatus",
+          "receiptId",
+          "paidAt"
+        ],
+        "additionalProperties": false
+      },
+      "Report": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 2147483647
+              },
+              "bmi": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 999.99,
+                "multipleOf": 0.01
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              },
+              "weightKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              },
+              "targetKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              },
+              "subscriptionStatus": {
+                "type": "string",
+                "const": "FREE"
+              },
+              "unlockRequired": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "version",
+              "bmi",
+              "goal",
+              "weightKg",
+              "targetKg",
+              "subscriptionStatus",
+              "unlockRequired"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 2147483647
+              },
+              "bmi": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 999.99,
+                "multipleOf": 0.01
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              },
+              "weightKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              },
+              "targetKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              },
+              "subscriptionStatus": {
+                "type": "string",
+                "const": "PAID"
+              },
+              "unlockRequired": {
+                "type": "boolean",
+                "const": false
+              },
+              "dailyKcal": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "targetDate": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "algorithmVersion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "curve": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "weightKg": {
+                      "type": "number",
+                      "minimum": 30,
+                      "maximum": 250,
+                      "multipleOf": 0.1
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "weightKg"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "version",
+              "bmi",
+              "goal",
+              "weightKg",
+              "targetKg",
+              "subscriptionStatus",
+              "unlockRequired",
+              "dailyKcal",
+              "targetDate",
+              "algorithmVersion",
+              "curve"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Reset": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "Step": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 1
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "loss",
+                  "keep",
+                  "gain"
+                ]
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "goal"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 2
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "sex": {
+                "type": "string",
+                "enum": [
+                  "Female",
+                  "Male"
+                ]
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 20,
+                "maximum": 75
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "sex",
+              "age"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 3
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "heightCm": {
+                "type": "number",
+                "minimum": 120,
+                "maximum": 225,
+                "multipleOf": 0.01
+              },
+              "weightKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "heightCm",
+              "weightKg"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 4
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "targetKg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250,
+                "multipleOf": 0.1
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "targetKg"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "number",
+                "const": 5
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "activity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3,
+                "description": "每周运动次数分组。0=无，1=1–2 次，2=3–4 次，3=至少 5 次"
+              }
+            },
+            "required": [
+              "step",
+              "version",
+              "activity"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/api/session": {
+      "post": {
+        "operationId": "ensureSession",
+        "summary": "创建匿名会话或恢复有效会话",
+        "security": [
+          {},
+          {
+            "sessionId": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              },
+              "examples": {
+                "start": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "复用当前会话",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                },
+                "examples": {
+                  "partial": {
+                    "value": {
+                      "version": 3,
+                      "step": 3,
+                      "goal": "loss",
+                      "sex": "Female",
+                      "age": 34,
+                      "heightCm": 165,
+                      "weightKg": 68
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "创建用户、会话、空测评与免费订阅",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              },
+              "Set-Cookie": {
+                "description": "sessionId=<opaque>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                },
+                "examples": {
+                  "fresh": {
+                    "value": {
+                      "version": 0,
+                      "step": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ORIGIN_REJECTED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON_REQUIRED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_INPUT，参数无效或包含查询参数",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR，响应不含堆栈、原始输入或数据库错误",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assessment": {
+      "get": {
+        "operationId": "getProgress",
+        "summary": "读取连续完成的答案，不返回报告",
+        "responses": {
+          "200": {
+            "description": "恢复进度",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                },
+                "examples": {
+                  "fresh": {
+                    "value": {
+                      "version": 0,
+                      "step": 0
+                    }
+                  },
+                  "partial": {
+                    "value": {
+                      "version": 3,
+                      "step": 3,
+                      "goal": "loss",
+                      "sex": "Female",
+                      "age": 34,
+                      "heightCm": 165,
+                      "weightKg": 68
+                    }
+                  },
+                  "finished": {
+                    "value": {
+                      "version": 5,
+                      "step": 5,
+                      "goal": "loss",
+                      "sex": "Female",
+                      "age": 34,
+                      "heightCm": 165,
+                      "weightKg": 68,
+                      "targetKg": 62,
+                      "activity": 2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SESSION_REQUIRED，凭证缺失、无效或已过期",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_INPUT，参数无效或包含查询参数",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR，响应不含堆栈、原始输入或数据库错误",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "saveStep",
+        "summary": "按版本保存一步，第五步自动计算并保存报告",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Step"
+              },
+              "examples": {
+                "chooseGoal": {
+                  "value": {
+                    "step": 1,
+                    "version": 0,
+                    "goal": "loss"
+                  }
+                },
+                "profile": {
+                  "value": {
+                    "step": 2,
+                    "version": 1,
+                    "sex": "Female",
+                    "age": 34
+                  }
+                },
+                "measure": {
+                  "value": {
+                    "step": 3,
+                    "version": 2,
+                    "heightCm": 165,
+                    "weightKg": 68
+                  }
+                },
+                "target": {
+                  "value": {
+                    "step": 4,
+                    "version": 3,
+                    "targetKg": 62
+                  }
+                },
+                "activity": {
+                  "value": {
+                    "step": 5,
+                    "version": 4,
+                    "activity": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回最新进度，重复提交相同答案不增加版本",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                },
+                "examples": {
+                  "partial": {
+                    "value": {
+                      "version": 3,
+                      "step": 3,
+                      "goal": "loss",
+                      "sex": "Female",
+                      "age": 34,
+                      "heightCm": 165,
+                      "weightKg": 68
+                    }
+                  },
+                  "finished": {
+                    "value": {
+                      "version": 5,
+                      "step": 5,
+                      "goal": "loss",
+                      "sex": "Female",
+                      "age": 34,
+                      "heightCm": 165,
+                      "weightKg": 68,
+                      "targetKg": 62,
+                      "activity": 2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SESSION_REQUIRED，凭证缺失、无效或已过期",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ORIGIN_REJECTED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "VERSION_CONFLICT 或 STEP_OUT_OF_ORDER",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON_REQUIRED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_INPUT，参数无效或包含查询参数",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR，响应不含堆栈、原始输入或数据库错误",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/assessment/reset": {
+      "post": {
+        "operationId": "resetAssessment",
+        "summary": "清空测评和旧报告，保留订阅",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reset"
+              },
+              "examples": {
+                "reset": {
+                  "value": {
+                    "version": 5
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "空测评，版本不回退",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                },
+                "examples": {
+                  "empty": {
+                    "value": {
+                      "step": 0,
+                      "version": 6
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SESSION_REQUIRED，凭证缺失、无效或已过期",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ORIGIN_REJECTED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "VERSION_CONFLICT",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON_REQUIRED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_INPUT，参数无效或包含查询参数",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR，响应不含堆栈、原始输入或数据库错误",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/result": {
+      "get": {
+        "operationId": "readResult",
+        "summary": "按订阅状态读取最新报告",
+        "responses": {
+          "200": {
+            "description": "按 subscriptionStatus 区分字段",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                },
+                "examples": {
+                  "free": {
+                    "value": {
+                      "version": 5,
+                      "goal": "loss",
+                      "bmi": 24.98,
+                      "weightKg": 68,
+                      "targetKg": 62,
+                      "subscriptionStatus": "FREE",
+                      "unlockRequired": true
+                    }
+                  },
+                  "paid": {
+                    "value": {
+                      "version": 5,
+                      "goal": "loss",
+                      "bmi": 24.98,
+                      "weightKg": 68,
+                      "targetKg": 62,
+                      "subscriptionStatus": "PAID",
+                      "unlockRequired": false,
+                      "dailyKcal": 1889,
+                      "algorithmVersion": "stride-demo-v1",
+                      "targetDate": "2027-06-07",
+                      "curve": [
+                        {
+                          "date": "2026-12-21",
+                          "weightKg": 68
+                        },
+                        {
+                          "date": "2027-01-04",
+                          "weightKg": 67.5
+                        },
+                        {
+                          "date": "2027-01-18",
+                          "weightKg": 67
+                        },
+                        {
+                          "date": "2027-02-01",
+                          "weightKg": 66.5
+                        },
+                        {
+                          "date": "2027-02-15",
+                          "weightKg": 66
+                        },
+                        {
+                          "date": "2027-03-01",
+                          "weightKg": 65.5
+                        },
+                        {
+                          "date": "2027-03-15",
+                          "weightKg": 65
+                        },
+                        {
+                          "date": "2027-03-29",
+                          "weightKg": 64.5
+                        },
+                        {
+                          "date": "2027-04-12",
+                          "weightKg": 64
+                        },
+                        {
+                          "date": "2027-04-26",
+                          "weightKg": 63.5
+                        },
+                        {
+                          "date": "2027-05-10",
+                          "weightKg": 63
+                        },
+                        {
+                          "date": "2027-05-24",
+                          "weightKg": 62.5
+                        },
+                        {
+                          "date": "2027-06-07",
+                          "weightKg": 62
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SESSION_REQUIRED，凭证缺失、无效或已过期",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REPORT_NOT_READY",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_INPUT，参数无效或包含查询参数",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR，响应不含堆栈、原始输入或数据库错误",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pay": {
+      "post": {
+        "operationId": "simulatePayment",
+        "summary": "模拟一次开通，重复调用返回原凭据",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pay"
+              },
+              "examples": {
+                "confirmDisplayedReport": {
+                  "value": {
+                    "version": 5
+                  }
+                },
+                "simulateLatest": {
+                  "value": {}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "首次和重放的结果一致",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "subscriptionStatus": "PAID",
+                      "receiptId": "9d1e941e-79d5-4fa6-9bfe-7449d9b2c036",
+                      "paidAt": "2026-12-21T01:30:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "SESSION_REQUIRED，凭证缺失、无效或已过期",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ORIGIN_REJECTED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REPORT_NOT_READY 或 VERSION_CONFLICT",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON_REQUIRED",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_INPUT，参数无效或包含查询参数",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR，响应不含堆栈、原始输入或数据库错误",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

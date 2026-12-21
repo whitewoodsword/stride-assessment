@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+.local/
+coverage/
+test-results/
+*.cookies
+*.session
+/*挑战*.md
+/BetterMe-*.md
+/Stride-*.html
+/PLAN.md
+/prototype/
+/delivery/
